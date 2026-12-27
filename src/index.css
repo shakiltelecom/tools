@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Familiar bright blue SaaS palette (Facebook-inspired usability, original branding) */
+  --color-brand-50: #e7f3ff;
+  --color-brand-100: #cfe6ff;
+  --color-brand-500: #1877f2;
+  --color-brand-600: #166fe5;
+  --color-brand-700: #145dbf;
+
+  /* Light-first neutral canvas & surface tokens */
+  --color-fb-canvas: #f0f2f5;
+  --color-fb-surface: #ffffff;
+  --color-fb-hover: #e4e6eb;
+  --color-fb-border: #dadde1;
+
+  /* Optional clean dark-mode neutrals mapped to navy-* aliases for tool compatibility */
+  --color-navy-950: #18191a;
+  --color-navy-900: #18191a;
+  --color-navy-850: #242526;
+  --color-navy-800: #3a3b3c;
+  --color-navy-700: #4e4f50;
+}
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #f0f2f5;
+    color: #1c1e21;
+    overflow-x: hidden;
+  }
+
+  .dark body,
+  html.dark {
+    background-color: #18191a;
+    color: #e4e6eb;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Soft Facebook-inspired card elevation */
+.fb-card {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.dark .fb-card {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* Sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(101, 103, 107, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(101, 103, 107, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

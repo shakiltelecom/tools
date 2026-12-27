@@ -1,0 +1,23 @@
+name = "mrx-tools"
+main = "worker/index.ts"
+compatibility_date = "2025-02-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+# Configure sensitive values as Cloudflare Secrets via:
+#   wrangler secret put GEMINI_API_KEY
+#   wrangler secret put NEON_DATABASE_URL
+#   wrangler secret put ENCRYPTION_KEY
+#   wrangler secret put AWS_ACCESS_KEY_ID
+#   wrangler secret put AWS_SECRET_ACCESS_KEY
+#   wrangler secret put SOCIAL_DOWNLOAD_API_KEY
+
+[vars]
+NODE_ENV = "production"
+AWS_REGION = "us-east-1"
+AWS_S3_BUCKET = ""
